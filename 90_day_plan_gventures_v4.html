@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GVentures — 90-Day BD Plan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f4; color: #1a1a18; padding: 2rem 1rem; }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 2rem; }
+  .tab-row { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { font-size: 13px; padding: 7px 16px; border-radius: 20px; border: 1px solid #ddd; background: #fff; color: #555; cursor: pointer; transition: all 0.15s; }
+  .tab:hover { border-color: #999; color: #222; }
+  .tab.active { background: #1a1a18; color: #fff; border-color: #1a1a18; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .metric { background: #f0efe9; border-radius: 10px; padding: 14px; text-align: center; }
+  .metric-num { font-size: 22px; font-weight: 700; }
+  .metric-label { font-size: 11px; color: #888; margin-top: 3px; }
+  .phase { display: flex; align-items: center; gap: 10px; margin: 2rem 0 1rem; }
+  .phase-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .p1 { background: #dbeafe; color: #1e40af; }
+  .p2 { background: #dcfce7; color: #166534; }
+  .p3 { background: #fef3c7; color: #92400e; }
+  .phase-info h2 { font-size: 17px; font-weight: 700; }
+  .phase-info p { font-size: 12px; color: #888; margin-top: 2px; }
+  .card { background: #fff; border: 1px solid #e8e7e2; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .card-body { font-size: 13px; color: #444; line-height: 1.75; }
+  .hl { background: #dbeafe; border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 13px; color: #1e3a8a; line-height: 1.65; }
+  .hl.green { background: #dcfce7; color: #14532d; }
+  .hl.amber { background: #fef9e7; color: #78350f; border-left: 3px solid #f59e0b; }
+  .hl.red { background: #fef2f2; color: #7f1d1d; border-left: 3px solid #ef4444; }
+  .divider { border: none; border-top: 1px solid #e8e7e2; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 12px; font-weight: 700; color: #888; text-align: left; padding: 7px 10px; border-bottom: 1px solid #e8e7e2; }
+  td { font-size: 12px; color: #555; padding: 8px 10px; border-bottom: 1px solid #e8e7e2; vertical-align: top; line-height: 1.55; }
+  tr:last-child td { border-bottom: none; }
+  .tdname { font-weight: 700; color: #1a1a18; font-size: 13px; }
+  .pri { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 700; white-space: nowrap; }
+  .pri1 { background: #dbeafe; color: #1e40af; }
+  .pri2 { background: #dcfce7; color: #166534; }
+  .pri3 { background: #f1f0ea; color: #666; }
+  .ec { background: #fff; border: 1px solid #e8e7e2; border-radius: 12px; padding: 1.25rem; margin-bottom: 14px; }
+  .ehdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .enum { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .etitle { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .emeta { font-size: 12px; color: #888; }
+  .ebody { font-size: 13px; color: #444; line-height: 1.8; }
+  .ebody p { margin-bottom: 10px; }
+  .ebody p:last-child { margin-bottom: 0; }
+  .cta { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 700; padding: 5px 16px; border-radius: 20px; margin-top: 10px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 10px; margin: 2px 3px 2px 0; font-weight: 600; }
+  .tb { background: #dbeafe; color: #1e40af; }
+  .tg { background: #dcfce7; color: #166534; }
+  .ta { background: #fef3c7; color: #92400e; }
+  .cr { display: flex; align-items: flex-start; gap: 10px; margin: 9px 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .cl { font-size: 12px; color: #444; line-height: 1.5; }
+  /* signal cards */
+  .ss { margin-bottom: 1.5rem; }
+  .ss-title { font-size: 13px; font-weight: 700; color: #1a1a18; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid #1a1a18; display: flex; align-items: center; gap: 8px; }
+  .pl { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .phot { background: #fef2f2; color: #991b1b; }
+  .phi { background: #fef3c7; color: #92400e; }
+  .pme { background: #f0efe9; color: #555; }
+  .sc { background: #fff; border: 1px solid #e8e7e2; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .sch { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 10px; }
+  .sct { font-size: 13px; font-weight: 700; color: #1a1a18; }
+  .sw { font-size: 12px; color: #444; line-height: 1.6; margin-bottom: 8px; }
+  .sh { background: #f8f7f4; border-radius: 6px; padding: 8px 10px; }
+  .shl { font-size: 10px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .sht { font-size: 12px; color: #444; line-height: 1.6; }
+  .sp { background: #dbeafe; border-radius: 6px; padding: 8px 10px; margin-top: 6px; }
+  .spl { font-size: 10px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .spt { font-size: 12px; color: #1e3a8a; line-height: 1.55; font-style: italic; }
+  /* daily */
+  .db { background: #fff; border: 1px solid #e8e7e2; border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+  .dh { padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8e7e2; background: #fafaf8; }
+  .dhl { display: flex; align-items: center; gap: 10px; }
+  .tb2 { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .dt { font-size: 14px; font-weight: 700; }
+  .tbs { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tbg { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+  .tzi { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .tsn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .tlx { background: #fdf4ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+  .tcl { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .tph { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .tem { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+  .dy { padding: 14px 16px; }
+  .ds { display: flex; gap: 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #f0efe9; }
+  .ds:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .dst { font-size: 11px; font-weight: 700; color: #888; white-space: nowrap; min-width: 75px; padding-top: 2px; }
+  .dsc { flex: 1; }
+  .dstt { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #1a1a18; }
+  .dsd { font-size: 12px; color: #555; line-height: 1.7; }
+  .funnel { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin: 1rem 0; }
+  .fb { background: #f8f7f4; border-radius: 8px; padding: 12px 8px; text-align: center; }
+  .fn { font-size: 20px; font-weight: 700; color: #1a1a18; }
+  .flab { font-size: 10px; color: #888; margin-top: 3px; line-height: 1.4; }
+  .wg { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin: 1rem 0; }
+  .wd { background: #fff; border: 1px solid #e8e7e2; border-radius: 10px; padding: 10px; }
+  .wdn { font-size: 11px; font-weight: 700; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .wdi { font-size: 11px; color: #555; padding: 3px 0; border-bottom: 1px solid #f0efe9; line-height: 1.4; }
+  .wdi:last-child { border-bottom: none; }
+  .whi { color: #1e40af; font-weight: 700; }
+  /* linkedin */
+  .ls { display: flex; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0efe9; }
+  .ls:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .lsn { width: 24px; height: 24px; border-radius: 50%; background: #1a1a18; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .lsc { flex: 1; }
+  .lst { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .lsd { font-size: 12px; color: #555; line-height: 1.7; }
+  .lsg { background: #f8f7f4; border-radius: 8px; padding: 10px 12px; }
+  .lsgh { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .lsgb { font-size: 12px; color: #666; line-height: 1.5; }
+  .li-card { background: #fff; border: 1px solid #e8e7e2; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 10px; }
+  .li-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .wk { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #dbeafe; color: #1e40af; font-weight: 700; }
+  .li-body { font-size: 13px; color: #444; line-height: 1.7; }
+  @media (max-width:600px) {
+    .metrics,.funnel,.wg { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>My 90-Day Business Development Plan</h1>
+<p class="subtitle">GVentures &middot; Austin market &middot; CFO &amp; Controller search &middot; Retained executive search</p>
+<div class="tab-row">
+  <button class="tab active" onclick="go('overview')">Overview</button>
+  <button class="tab" onclick="go('daily')">Daily Workflow</button>
+  <button class="tab" onclick="go('signals')">Market Signals</button>
+  <button class="tab" onclick="go('linkedin')">LinkedIn Strategy</button>
+  <button class="tab" onclick="go('deciders')">Decision Makers</button>
+  <button class="tab" onclick="go('mpc')">MPC Campaign</button>
+  <button class="tab" onclick="go('tools')">Tech Stack</button>
+</div>
+
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+  <div class="metrics">
+    <div class="metric"><div class="metric-num">3</div><div class="metric-label">Retained searches — 90-day goal</div></div>
+    <div class="metric"><div class="metric-num">1,200</div><div class="metric-label">Decision-makers contacted</div></div>
+    <div class="metric"><div class="metric-num">30–40</div><div class="metric-label">Virtual coffees booked</div></div>
+    <div class="metric"><div class="metric-num">12</div><div class="metric-label">Campaigns launched</div></div>
+  </div>
+  <div class="hl amber"><strong>The math behind 3 retained searches:</strong> Each retained close requires 5–7 meaningful meetings. Three closes means 15–21 converting meetings plus healthy pipeline — so I'm targeting 30–40 virtual coffees total. At 10% email-to-coffee conversion, I need 300–400 engaged contacts. At a 25–30% open rate, that means approximately 1,200 decision-maker touches across 12 weekly campaigns of 80–120 contacts each. This is the number I'm building toward and tracking every Friday.</div>
+  <div style="margin:1.5rem 0;">
+    <p style="font-size:13px;font-weight:700;margin-bottom:10px;">The funnel — 90 days</p>
+    <div class="funnel">
+      <div class="fb"><div class="fn">1,200</div><div class="flab">Decision-makers in sequence</div></div>
+      <div class="fb"><div class="fn">300–360</div><div class="flab">Engaged / opened</div></div>
+      <div class="fb"><div class="fn">30–40</div><div class="flab">Virtual coffees booked</div></div>
+      <div class="fb"><div class="fn">6–9</div><div class="flab">Active proposal conversations</div></div>
+      <div class="fb"><div class="fn" style="color:#166534;">3</div><div class="flab">Retained searches closed</div></div>
+    </div>
+  </div>
+  <div class="phase"><span class="phase-badge p1">Days 1–30</span><div class="phase-info"><h2>Foundation &amp; First Fire</h2><p>Infrastructure built, MPC sourced, campaigns 1–4 launched (~400 contacts)</p></div></div>
+  <div class="card"><div class="card-title">Week 1–2: Build my targeting infrastructure</div><div class="card-body">I use ZoomInfo to build my Austin PE-backed company universe — no headcount filter. The qualifier is the signal, not the size. I configure 10 saved signal searches in ZoomInfo (detailed in the Market Signals tab) and set them to run automatically each Friday. For each company I map every decision-maker title: CEO, CFO, CHRO, COO, and the Operating Partner at the PE sponsor. I pull direct dials and verified emails for each and load everything into LOXO tagged by company, segment, title, and signal type. I build and own this list entirely — it is my BD infrastructure and the foundation everything else runs on.</div></div>
+  <div class="card"><div class="card-title">Week 1: Source my MPC</div><div class="card-body">Before the first campaign fires I need a genuinely strong CFO or Controller candidate to lead with. I source from my network and run a targeted LinkedIn sprint to find the right person. Ideal profile: CPA, 10–15 years, PE-backed background, managed an audit and an ERP migration, references ready. I brief them on the MPC strategy — they understand they're being introduced to the market before a role exists. This candidate is the asset every campaign opens with for the first 30 days.</div></div>
+  <div class="card"><div class="card-title">Week 2 onward: One new campaign every Monday</div><div class="card-body">Campaign 1 launches Week 2. Every Monday I launch a new segment — similar PE size, industry vertical, PE sponsors. Each campaign is 80–120 decision-maker contacts built from my ZoomInfo signal lists. Phone follow-up is baked in after touch 2 and touch 4. LinkedIn follow protocol starts the same day each campaign launches. By Day 30 I have 4 active campaigns, roughly 400 contacts in sequence, and first virtual coffees booking.</div></div>
+  <hr class="divider">
+  <div class="phase"><span class="phase-badge p2">Days 31–60</span><div class="phase-info"><h2>Pipeline Build &amp; Momentum</h2><p>Campaigns 5–8, first coffees converting, LinkedIn compounding</p></div></div>
+  <div class="card"><div class="card-title">Campaigns 5–8: Industry verticals</div><div class="card-body">I shift segmentation from PE size to industry vertical — manufacturing and industrials, healthcare services, business services, tech-enabled services. Same full decision-maker title coverage. I reposition the MPC angle per vertical using Claude: operational finance and cost control language for manufacturing, revenue cycle and compliance for healthcare. Each campaign still 80–120 contacts. By end of Day 60: 8 campaigns launched, roughly 800 contacts touched, 15–20 virtual coffees booked.</div></div>
+  <div class="card"><div class="card-title">Converting coffees to retained engagements</div><div class="card-body">Virtual coffees from campaigns 1–4 are running. I bring 2 Austin market data points to every call — comp ranges, candidate supply, what PE sponsors are asking for. The retained conversation typically starts at meeting 3–4. I log every detail in LOXO after each call: hiring timeline, budget authority, pain point, next step. Nothing lives in my head or inbox. Every "not now" gets a 45-day boomerang. I need 5–7 meetings per close — meeting 1 is the clock starting, not the finish line.</div></div>
+  <hr class="divider">
+  <div class="phase"><span class="phase-badge p3">Days 61–90</span><div class="phase-info"><h2>Close &amp; Systemize</h2><p>Campaigns 9–12, PE sponsor vertical, 3 retained searches closed or in proposal</p></div></div>
+  <div class="card"><div class="card-title">Campaigns 9–12: PE sponsor vertical</div><div class="card-body">I shift upstream to Operating Partners, VP Talent, and Portfolio Operations leads at Austin-area and Texas-focused PE firms. One sponsor relationship unlocks 3–8 portfolio companies. By now I have case studies from campaigns 1–8. This segment is intentionally last — I am a more credible conversation when I have results behind me.</div></div>
+  <div class="card"><div class="card-title">What day 90 looks like</div><div class="card-body">12 campaigns launched. Approximately 1,200 decision-maker contacts touched across the Austin PE ecosystem. 30–40 virtual coffees completed. 3 retained searches closed or with proposals outstanding. A full LOXO pipeline documented by stage. And a repeatable playbook that can be replicated in Houston, Dallas, or any PE-dense market.</div></div>
+</div>
+
+<!-- DAILY WORKFLOW -->
+<div class="section" id="daily">
+  <p style="font-size:14px;color:#444;margin-bottom:0.75rem;line-height:1.75;"><strong>One non-negotiable rule:</strong> mornings are for outbound and relationship-building — when executives check email and LinkedIn. Afternoons are for calls, meetings, and admin. Admin never eats my morning.</p>
+  <p style="font-size:14px;font-weight:700;margin:1.25rem 0 10px;">Weekly rhythm</p>
+  <div class="wg">
+    <div class="wd"><div class="wdn">Monday</div><div class="wdi whi">Launch new campaign</div><div class="wdi">ZoomInfo list final check</div><div class="wdi">Load to LOXO</div><div class="wdi">Claude: personalize</div><div class="wdi">Sales Nav: follow targets</div><div class="wdi whi">Publish authority post</div></div>
+    <div class="wd"><div class="wdn">Tuesday</div><div class="wdi">LinkedIn interaction</div><div class="wdi">Phone follow-up block</div><div class="wdi">Virtual coffees (AM)</div><div class="wdi">LOXO pipeline check</div><div class="wdi">Boomerangs due</div></div>
+    <div class="wd"><div class="wdn">Wednesday</div><div class="wdi">Phone follow-up block</div><div class="wdi">Virtual coffees</div><div class="wdi">ZoomInfo signal scan</div><div class="wdi">Proposal prep</div><div class="wdi">LinkedIn interaction</div></div>
+    <div class="wd"><div class="wdn">Thursday</div><div class="wdi">Virtual coffees</div><div class="wdi">Phone follow-up block</div><div class="wdi whi">Publish story post</div><div class="wdi">LinkedIn DM responses</div><div class="wdi">Next campaign prep</div></div>
+    <div class="wd"><div class="wdn">Friday</div><div class="wdi">LOXO pipeline audit</div><div class="wdi">Weekly metrics review</div><div class="wdi">Run ZoomInfo signals</div><div class="wdi">Build next campaign list</div><div class="wdi">Next-day call prep</div><div class="wdi">Queue follow-up emails</div><div class="wdi">LOXO task close-out</div></div>
+  </div>
+  <hr class="divider">
+  <p style="font-size:14px;font-weight:700;margin-bottom:12px;">Hour-by-hour</p>
+
+  <div class="db">
+    <div class="dh"><div class="dhl"><span class="tb2" style="background:#dbeafe;color:#1e40af;">7:30–8:00 AM</span><span class="dt">LinkedIn warm-up — every day</span></div><div class="tbs"><span class="tbg tsn">Sales Navigator</span></div></div>
+    <div class="dy">
+      <div class="ds"><div class="dst">7:30 AM</div><div class="dsc"><div class="dstt">Open Sales Navigator newsfeed filtered to my target account list</div><div class="dsd">I maintain a saved account list in Sales Nav of every company in my active campaigns. The newsfeed shows me what those contacts posted in the last 24 hours. I spend 10 minutes scrolling. I like 5–8 posts and leave 2–3 substantive comments — a real data point, a follow-up question, a counterpoint. Never "great post." The goal is to put my name in their notifications before they open their email inbox. This is not social media for its own sake — it is deliberate visibility management with people I am also emailing and calling.</div></div></div>
+      <div class="ds"><div class="dst">7:50 AM</div><div class="dsc"><div class="dstt">Check LinkedIn DMs — respond to anyone who engaged with yesterday's post</div><div class="dsd">If a target liked or commented on my post, I DM them within 24 hours: "Glad that landed — would love to hear your take over a quick virtual coffee. 30 minutes, no pitch, just a conversation." I log every DM in LOXO as a touchpoint. Post engagement followed by a personal DM converts at 2–3x the rate of a cold email because the person has already self-selected as interested.</div></div></div>
+    </div>
+  </div>
+
+  <div class="db">
+    <div class="dh"><div class="dhl"><span class="tb2" style="background:#fef2f2;color:#b91c1c;">8:00–9:30 AM</span><span class="dt">Phone follow-up block — every day</span></div><div class="tbs"><span class="tbg tlx">LOXO</span><span class="tbg tph">Phone</span><span class="tbg tzi">ZoomInfo</span></div></div>
+    <div class="dy">
+      <div class="ds"><div class="dst">8:00 AM</div><div class="dsc"><div class="dstt">Pull today's call list from LOXO</div><div class="dsd">LOXO surfaces two call priority groups each morning: (1) contacts who received touch 2 with no open — I call same day touch 2 fires, and (2) contacts who received touch 4 with no reply — I call same day touch 4 fires. I sort by signal priority: any company with an active ZoomInfo trigger gets called first regardless of sequence stage. Direct dials come from ZoomInfo — I pull a fresh batch every Thursday afternoon so my call list is preloaded and ready.</div></div></div>
+      <div class="ds"><div class="dst">8:05 AM</div><div class="dsc"><div class="dstt">Dial — 20-second voicemail when no answer</div><div class="dsd">"Hi [name], it's [your name] from GVentures — I sent you a note earlier this week about a CFO and Controller candidate I thought was worth 30 minutes of your time. Happy to give you the quick version over a virtual coffee. My number is [number] — I'll follow up by email as well." That's it. No pitch, no ramble. I log the attempt in LOXO immediately before dialing the next number.</div></div></div>
+      <div class="ds"><div class="dst">8:05–9:30</div><div class="dsc"><div class="dstt">Work through 15–25 calls — live conversations get full attention</div><div class="dsd">When someone picks up I pivot to conversation: "Is upgrading your finance leadership something on your radar at all in the next six months?" I listen more than I talk. If there's interest I book the virtual coffee on the spot. If not, I ask for a referral. Every live conversation gets a full LOXO note before I dial the next contact. The phone is not supplemental to email — it is where retained searches get booked.</div></div></div>
+    </div>
+  </div>
+
+  <div class="db">
+    <div class="dh"><div class="dhl"><span class="tb2" style="background:#fef3c7;color:#92400e;">9:30–11:30 AM</span><span class="dt">Virtual coffees &amp; relationship meetings</span></div><div class="tbs"><span class="tbg tlx">LOXO</span><span class="tbg tcl">Claude</span><span class="tbg tzi">ZoomInfo</span></div></div>
+    <div class="dy">
+      <div class="ds"><div class="dst">Pre-meeting</div><div class="dsc"><div class="dstt">5-minute prep: Claude + ZoomInfo + LOXO</div><div class="dsd">I pull the contact's ZoomInfo profile and LinkedIn page. I feed Claude: "I'm meeting [name], [title] at [company], PE-backed by [sponsor], [specific signal]. Give me 3 smart talking points, 2 open questions about their finance team, and one market insight that shows I've done my homework." I get a sharp brief in under 60 seconds. I also review prior LOXO notes — what did they say last time, what's their stated pain point, what's the follow-up reason.</div></div></div>
+      <div class="ds"><div class="dst">During</div><div class="dsc"><div class="dstt">The 30-minute virtual coffee — I run a structure</div><div class="dsd">Minutes 0–5: warm up, genuine curiosity about their business. Minutes 5–20: I ask about their finance team — structure, how it's holding up under growth, any gaps. I listen 80%, talk 20%. Minutes 20–28: I position GVentures and the MPC if relevant to what I just heard. Minutes 28–30: I ask for a concrete next step. I never leave without a next step and never go over 30 minutes unless they're clearly driving the conversation.</div></div></div>
+      <div class="ds"><div class="dst">Post-meeting</div><div class="dsc"><div class="dstt">LOXO update — within 10 minutes of hanging up</div><div class="dsd">I log everything while it's fresh: finance team observations, hiring timeline signals, budget authority, decision-making process, names dropped. I set the next task and move the contact to the correct pipeline stage. If they mentioned a company name I don't have, I add it to ZoomInfo immediately. This 5-minute discipline is what turns a good conversation into a closed search 45 days later.</div></div></div>
+    </div>
+  </div>
+
+  <div class="db">
+    <div class="dh"><div class="dhl"><span class="tb2" style="background:#fdf4ff;color:#7e22ce;">11:30 AM–12:30 PM</span><span class="dt">Campaign prep — personalization &amp; list build</span></div><div class="tbs"><span class="tbg tzi">ZoomInfo</span><span class="tbg tcl">Claude</span><span class="tbg tlx">LOXO</span></div></div>
+    <div class="dy">
+      <div class="ds"><div class="dst">11:30 AM</div><div class="dsc"><div class="dstt">ZoomInfo: build or refine next campaign list</div><div class="dsd">I pull the next segment from my saved signal searches. For each company I export all decision-maker contacts by title, verify emails and direct dials, and flag contacts with active intent signals — those jump to the top of the call priority list. I cross-reference against LOXO to avoid re-sequencing anyone already in the pipeline. I export to a spreadsheet formatted for Claude personalization, then import to LOXO.</div></div></div>
+      <div class="ds"><div class="dst">12:00 PM</div><div class="dsc"><div class="dstt">Claude: batch-generate personalized first lines for all 5 title variants</div><div class="dsd">I paste a batch of 10–15 contacts into Claude with their name, title, company, industry, PE sponsor, and triggering signal. Prompt: "Write a 2-sentence personalized opening for each contact's MPC email, adjusted for their title — CEO gets business outcomes, CFO gets operational leverage, CHRO gets process and retained vs. contingent, COO gets the ops multiplier angle, Operating Partner gets portfolio-wide framing." I review each, edit lightly for voice, and paste into LOXO's templates. Full campaign of 100 contacts personalized across 5 title variants in under 20 minutes.</div></div></div>
+    </div>
+  </div>
+
+  <div class="db">
+    <div class="dh"><div class="dhl"><span class="tb2" style="background:#f0fdf4;color:#166534;">1:30–2:30 PM</span><span class="dt">LOXO pipeline management — daily</span></div><div class="tbs"><span class="tbg tlx">LOXO</span></div></div>
+    <div class="dy">
+      <div class="ds"><div class="dst">1:30 PM</div><div class="dsc"><div class="dstt">Review active sequences — flag warm contacts and anomalies</div><div class="dsd">I check who's opened multiple emails without replying — these jump to tomorrow's call list immediately. I check campaigns with open rates under 20% — that's a subject line or list issue to fix before touch 3 fires. I remove negative replies from the sequence, log the objection, and set a 90-day boomerang. I flag positive replies who haven't booked yet for a same-day follow-up.</div></div></div>
+      <div class="ds"><div class="dst">2:00 PM</div><div class="dsc"><div class="dstt">Process boomerangs — these are warm calls, not cold ones</div><div class="dsd">Every "not now" from a virtual coffee or call gets a 45-day LOXO boomerang. Today's boomerangs are people I spoke to 45 days ago who said "check back next quarter." I review their full LOXO notes before calling so I pick up exactly where we left off. These calls convert at 3–4x the rate of new outreach — I treat them as priority one, not afterthoughts.</div></div></div>
+    </div>
+  </div>
+
+  <div class="db">
+    <div class="dh"><div class="dhl"><span class="tb2" style="background:#f1f0ea;color:#555;">4:00–5:30 PM</span><span class="dt">End-of-day wrap — every day</span></div><div class="tbs"><span class="tbg tlx">LOXO</span><span class="tbg tzi">ZoomInfo</span><span class="tbg tcl">Claude</span></div></div>
+    <div class="dy">
+      <div class="ds"><div class="dst">4:00 PM</div><div class="dsc"><div class="dstt">Plan tomorrow — pull and review next day's call list from LOXO</div><div class="dsd">I pull tomorrow's call priority list from LOXO before I close up today: contacts hitting touch 2 or touch 4 in tomorrow's sequence, any boomerangs due, and any warm contacts who opened multiple emails without replying. I review each one briefly — enough to have a 10-second context refresh before I dial. I note any contacts who need a ZoomInfo direct dial pulled and add them to a separate "needs number" list so I'm not hunting for phone numbers mid-call block tomorrow morning. This 15-minute prep is the difference between a focused morning call block and one that starts with 20 minutes of looking things up.</div></div></div>
+      <div class="ds"><div class="dst">4:15 PM</div><div class="dsc"><div class="dstt">Write and queue tomorrow's follow-up emails for any virtual coffees held today</div><div class="dsd">Every virtual coffee gets a follow-up email within 24 hours — not a template, a real one. I draft it while the conversation is still fresh: one specific thing they said, one reason to stay in touch, and a clear next step or a soft ask. I use Claude to help structure it if I'm writing more than two or three: "Here are my notes from today's calls — write a brief, warm follow-up for each one that references what we discussed and proposes a next step." I queue them in LOXO to send first thing the next morning, not late at night. A follow-up that lands at 8am reads as professional. One that lands at 10pm reads as desperate.</div></div></div>
+      <div class="ds"><div class="dst">4:30 PM</div><div class="dsc"><div class="dstt">Friday only: Pull weekly metrics from LOXO and log them</div><div class="dsd">Every Friday I track: emails sent, open rate by campaign, reply rate by campaign, virtual coffees booked (weekly and cumulative), calls made, and pipeline stage movement. I bring these numbers to every founder check-in. If a campaign's open rate is under 20% the subject line or list needs fixing. If reply-to-coffee conversion is under 8% the email body or CTA needs work. The metrics tell me what's working before I've burned through my entire list on an approach that isn't converting.</div></div></div>
+      <div class="ds"><div class="dst">4:50 PM</div><div class="dsc"><div class="dstt">Friday only: ZoomInfo signal scan — build next Monday's campaign list</div><div class="dsd">I run all 10 saved signal searches: new PE closings, finance leader departures, ERP migration hits, headcount growth alerts, new credit facility news. I export new hits, cross-reference against LOXO, and build the rough structure of next Monday's campaign list. The goal is to arrive Monday morning with the list already built — not spending the first two hours of the week on setup instead of outreach.</div></div></div>
+      <div class="ds"><div class="dst">5:10 PM</div><div class="dsc"><div class="dstt">Daily close: LOXO task audit — nothing outstanding, nothing dropped</div><div class="dsd">Before I close the laptop I do a 5-minute sweep of LOXO: any task due today that I didn't complete gets rescheduled to tomorrow with a note explaining why — not pushed to oblivion. Any contact who replied today gets a task set for follow-up if I haven't handled it yet. Any new company name or referral that came up in a call today gets added to ZoomInfo for a quick pull. My inbox is at zero or near it. My LOXO task list for tomorrow is clean and prioritized. I leave knowing exactly what I'm walking into in the morning — which means I can actually switch off and come back sharper.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET SIGNALS -->
+<div class="section" id="signals">
+  <p style="font-size:14px;color:#444;margin-bottom:0.5rem;line-height:1.75;">Every company I target has at least one signal indicating they likely need a CFO or Controller upgrade — now or within 90 days. I build saved searches in ZoomInfo for each of these and run them every Friday. Companies hitting two or more signals simultaneously go to the top of my call priority list in LOXO and get a call within 48 hours. The signal is the only filter that matters.</p>
+  <div class="hl red" style="margin-bottom:1.5rem;"><strong>Priority rule:</strong> any company hitting 2 or more signals gets a same-week call — not a campaign sequence. A company that just closed a PE acquisition and has no Controller visible is a phone call today, not a next-campaign contact.</div>
+
+  <!-- TIER 1 -->
+  <div class="ss">
+    <div class="ss-title">Tier 1 — Act within 48 hours <span class="pl phot">Highest priority</span></div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">New PE acquisition or platform close</div><span class="pl phot">48-hour call</span></div>
+      <div class="sw">When a PE firm closes on a new platform company or completes an add-on, finance infrastructure upgrade is almost always one of the first 90-day priorities. The sponsor needs clean books, consolidated reporting, and audit-ready financials immediately. The existing Controller at the acquired company is frequently not PE-ready. This is my single strongest signal and fastest-moving opportunity — the window to be the first call is short.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo News Alerts: keywords "acquired," "acquisition," "platform investment," "add-on," "recapitalization," "portfolio company" filtered to Austin-area companies updated daily. I cross-reference with PE Wire, Axios Pro Deals, and the PE firm's own LinkedIn page — sponsors often announce closes on LinkedIn before ZoomInfo picks it up. I also monitor Austin Business Journal M&amp;A coverage weekly. Every PE firm in my database has a LinkedIn company page alert set so I see their announcements in real time.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"Congratulations on the [Company] close — acquisitions at this stage almost always surface a need for upgraded finance leadership, whether that's a Controller who's PE-ready or a CFO who's done this before. I'd love 30 minutes to share what I'm seeing in the Austin market right now."</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">Finance leader departure — CFO, Controller, VP Finance</div><span class="pl phot">48-hour call</span></div>
+      <div class="sw">When a CFO, Controller, or VP Finance updates their LinkedIn or ZoomInfo profile to show a new employer or an "Open to Work" status, the company has an active and often urgent gap. This is typically a live need 2–4 weeks before any job posting appears publicly. The first credible search firm to call wins this conversation almost every time — speed is the entire advantage here.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">LinkedIn Sales Navigator job change alerts set for all contacts with titles: CFO, Chief Financial Officer, Controller, Corporate Controller, VP Finance, VP of Finance, Director of Finance, Director of Accounting — filtered to Austin metro. ZoomInfo contact update feed surfaces the same. I check both every Monday and Friday morning. When an alert fires I go directly to the CEO, CHRO, or COO at the former company — not the person who just left. I add the contact to my immediate call list in LOXO before I do anything else.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I noticed [name] recently made a move — I work exclusively with PE-backed businesses in Austin placing CFOs and Controllers and wanted to reach out before you go to market. Happy to share what the search process looks like and what strong candidates are available right now. 30 minutes?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">Active CFO or Controller job posting — live on LinkedIn or Indeed</div><span class="pl phot">24-hour call</span></div>
+      <div class="sw">If a company is already posting for a CFO or Controller, the need is confirmed and budget is approved. My retained pitch is direct: you'll see stronger candidates, close faster, and have a guaranteed outcome with a retained search than posting and sorting unqualified applications alone. I skip the 7-touch sequence for these — I call directly the day the posting goes live.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">LinkedIn job alerts: "CFO" OR "Controller" OR "VP Finance" OR "VP of Finance" — Austin, TX — set to daily notification. Indeed and Glassdoor email alerts for the same titles. ZoomInfo job posting intelligence. I check these every morning before my phone block so I can call the same day a posting appears. For any company I'm already tracking in LOXO, a job posting moves them to immediate call status.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I saw you're looking for a [CFO/Controller] — I place this role exclusively for PE-backed businesses in Austin and have a candidate worth putting in front of you today. Retained search means I'm accountable for the outcome. Worth 30 minutes to see if it makes sense?"</div></div>
+    </div>
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="ss">
+    <div class="ss-title">Tier 2 — Act within 1 week <span class="pl phi">High priority</span></div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">Company valuation doubled — growth milestone, new equity round, or revaluation event</div><span class="pl phi">1-week call</span></div>
+      <div class="sw">A company that has doubled in value — through organic growth, a new funding round, or a PE revaluation — has materially outgrown its original finance infrastructure. The Controller who managed a $20M business is often not equipped for a $50M or $100M one. PE sponsors know this and are frequently already having the conversation internally. I want to be the first external call they get before they decide how to address it.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo funding and valuation updates filtered to Austin companies — flag any significant valuation change or new growth equity round. PitchBook alerts for Austin-area companies announcing new rounds or notable revenue milestones. PE Wire and Axios Pro deal announcements. LinkedIn company page announcements of funding milestones. Austin Business Journal "fast-growing companies" and "emerging companies" coverage. When a company announces a significant round or revenue milestone I add them to that week's campaign or call list immediately.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I've been watching [company]'s growth — businesses that double in scale in a short window almost always find their finance team is the first thing that needs to catch up. I specialize in exactly that upgrade for PE-backed companies in Austin. Worth a 30-minute conversation?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">New credit facility, term loan, or debt raise</div><span class="pl phi">1-week call</span></div>
+      <div class="sw">Lenders getting their first look at a company's books frequently identify weaknesses in financial reporting, covenant tracking, and close processes. Banks and credit funds often informally require — or strongly suggest — a finance leadership upgrade as part of the credit agreement. The company typically needs a stronger Controller within 60–90 days of close, and the pressure is coming from both the CFO and the lender simultaneously.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo News Alerts: keywords "credit facility," "term loan," "revolving credit," "senior secured," "mezzanine financing," "recapitalization" filtered to Austin companies. SEC EDGAR Form 8-K filings for any public-adjacent companies. Austin Business Journal financing announcements. PE Wire and Axios Pro capital markets news. I set these as daily alerts so I'm calling within the week of close, not weeks later when the company is already deep into a search process.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"Congratulations on the new credit facility — lenders almost always raise the bar on reporting and covenant compliance. A lot of PE-backed companies find they need to upgrade their Controller at exactly this stage. Would 30 minutes be worth it to hear what I'm seeing?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">Add-on acquisition integration — two entities becoming one</div><span class="pl phi">1-week call</span></div>
+      <div class="sw">Post-acquisition integration is one of the most reliable triggers for a Controller upgrade. Managing intercompany eliminations, consolidated reporting across two charts of accounts, two audit relationships, and two finance teams requires a significantly more experienced Controller than most platform companies have in place. The PE sponsor feels this pressure acutely because financial reporting quality directly affects their ability to manage covenant compliance and prepare for exit.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo M&amp;A alerts for platform companies I'm already tracking in LOXO. LinkedIn company page announcements. PE firm portfolio pages updated with new add-on companies. I track every PE-backed Austin company I know about and watch for add-on closes at any of them. Any sponsor I've already spoken to who closes an add-on gets a same-week call — this is a warm outreach, not cold, and converts significantly better.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"Post-close integration is where finance leadership gets stress-tested — consolidated reporting, dual audits, intercompany accounting across two entities. Most Controllers who are great in a single-entity environment struggle here. I'd love to share what I'm seeing in the Austin market. 30 minutes?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">ERP implementation or migration — NetSuite, Sage Intacct, Dynamics 365</div><span class="pl phi">1-week call</span></div>
+      <div class="sw">Companies migrating from QuickBooks or an older system to NetSuite, Sage Intacct, or Dynamics 365 are signaling they've outgrown their current finance infrastructure. The ERP migration is frequently concurrent with or triggered by a finance leadership upgrade — a new CFO often insists on it, and a Controller who can't manage the migration often gets replaced during it. I treat this as a "on the doorstep of a hire" signal regardless of company size.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo technographic data: filter by companies that recently added NetSuite, Sage Intacct, Microsoft Dynamics 365, Workday, or Adaptive Insights to their tech stack. LinkedIn job postings for "NetSuite implementation," "Sage Intacct administrator," "ERP project manager," or "system implementation lead" at Austin companies — these are leading indicators of a migration in progress. I also watch for Controller or CFO job postings that require "ERP implementation experience" — that phrase is a direct signal that a migration is underway and the current person can't handle it.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I noticed you're in a NetSuite implementation — in my experience that process either reveals or creates a need for a stronger Controller. I'd love to share what we're seeing with PE-backed companies at exactly that stage. Worth 30 minutes?"</div></div>
+    </div>
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="ss">
+    <div class="ss-title">Tier 3 — Proactive pipeline <span class="pl pme">Build now, convert in 30–90 days</span></div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">CFO or Controller with tenure under 18 months</div><span class="pl pme">Proactive</span></div>
+      <div class="sw">Short tenure in a finance leadership role frequently signals a mismatch with the PE environment, a placeholder hire the sponsor intends to upgrade, or a company growing faster than the person in the seat. In any of these scenarios the replacement conversation is likely already happening internally. I want to be in the room before they go to market.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">LinkedIn Sales Navigator: filter contacts with CFO, Controller, or VP Finance titles at PE-backed Austin companies sorted by start date. Anyone in role less than 18 months goes on my watch list. I review this monthly — not just once — because someone at 12 months may be at the tipping point at 18 months. ZoomInfo org chart updates also flag title changes suggesting a revolving door in the finance function.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I work exclusively with PE-backed businesses in Austin placing CFOs and Controllers — not because a role is open today, but because the best placements happen before they're urgent. Would a 30-minute conversation about what the Austin finance talent market looks like be useful?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">No Controller title visible in the org chart</div><span class="pl pme">Proactive</span></div>
+      <div class="sw">When a company's org chart shows a CFO but no Controller, Director of Accounting, or VP Finance below them, the CFO is either doing Controller-level work themselves or the function is being managed by someone without the right scope. This is almost always the CFO's first hire request once they're established in the role — I can get ahead of that conversation before the req is written or approved.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo org chart data: filter PE-backed Austin companies where a CFO title exists but no Controller, VP Finance, or Director of Accounting appears in the finance hierarchy. Cross-reference with LinkedIn to confirm. I run this as a saved search monthly — org charts update as companies make changes, so a company that had a Controller six months ago might not today.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I noticed you're running a lean finance team at [company] — I specialize in placing Controllers for PE-backed businesses in Austin and have a candidate who might be worth knowing about even if timing isn't right today. 30 minutes?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">Significant headcount growth with flat finance team</div><span class="pl pme">Proactive</span></div>
+      <div class="sw">When a company's total headcount grows 20% or more year over year but the finance team hasn't grown proportionally, the finance function is being stretched thin. Increased transaction volume, more complex payroll, more vendor relationships, and more regulatory exposure compound without additional finance capacity. This is a strong "about to break" signal that is still proactive — they haven't felt the pain fully yet but they will.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo headcount trend data: filter Austin PE-backed companies showing 20%+ headcount growth YoY, then cross-reference finance team headcount on LinkedIn to see if finance roles were added proportionally. I also watch for high volumes of non-finance job postings at companies I track — rapid hiring in operations or sales with zero finance postings is a signal the finance team is buried and can't hire fast enough to keep up.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I've been watching [company]'s growth — you've added a lot of people in a short window and in my experience the finance team is usually the last to catch up. I'd love to share what I'm seeing with other PE-backed businesses at the same growth stage. 30 minutes?"</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sch"><div class="sct">New geographic expansion or multi-site operations</div><span class="pl pme">Proactive</span></div>
+      <div class="sw">Opening a new location, entering a new state, or acquiring a business in a new geography creates multi-entity accounting complexity that many existing Controllers are not equipped for — multiple tax jurisdictions, intercompany transactions, state payroll registrations, and consolidated reporting across locations. This complexity almost always surfaces a Controller upgrade need within 90–180 days of the expansion going live.</div>
+      <div class="sh"><div class="shl">How I find it</div><div class="sht">ZoomInfo intent data and news alerts: "new location," "expansion," "now operating in," "new office," "new facility" filtered to Austin companies. LinkedIn company page announcements. Job postings in new cities from companies I'm already tracking — if a company I know in Austin suddenly posts jobs in Nashville or Denver, they're expanding. Austin Business Journal expansion announcements. I flag all of these in ZoomInfo saved searches so they auto-populate my weekly Friday review.</div></div>
+      <div class="sp"><div class="spl">My opening angle</div><div class="spt">"I saw [company] is expanding into [market] — multi-state operations raise the complexity of the Controller role significantly. A lot of PE-backed companies find they need to upgrade their finance leadership at exactly this point. Would 30 minutes be useful?"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LINKEDIN STRATEGY -->
+<div class="section" id="linkedin">
+  <p style="font-size:14px;color:#444;margin-bottom:0.75rem;line-height:1.75;">My LinkedIn strategy runs on two simultaneous tracks: a publishing cadence that builds authority and brand recognition across Austin's PE ecosystem, and a structured daily interaction system that keeps me visible to the exact people I'm emailing and calling. By the time a prospect gets my 4th email touch, many will have already seen my name multiple times on LinkedIn. That recognition turns cold outreach into warm conversations.</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-num">2/wk</div><div class="metric-label">Posts published</div></div>
+    <div class="metric"><div class="metric-num">80–120</div><div class="metric-label">New follows per campaign</div></div>
+    <div class="metric"><div class="metric-num">15 min</div><div class="metric-label">Daily interaction habit</div></div>
+    <div class="metric"><div class="metric-num">1,000+</div><div class="metric-label">Target interactions by day 90</div></div>
+  </div>
+
+  <hr class="divider">
+  <p style="font-size:14px;font-weight:700;margin-bottom:12px;">Track 1: Publishing cadence</p>
+  <div class="li-card"><div class="li-title"><span class="wk">Monday</span> Authority post — insight-driven, 150–250 words</div><div class="li-body">Written for CEOs, CFOs, and Operating Partners — not for recruiters. I rotate through topics: what PE sponsors get wrong when hiring a first-time CFO, the 3 signs your Controller is a bottleneck not an asset, what separates a $20M company finance leader from a $100M one, why retained search consistently outperforms contingent for PE-backed finance roles, the finance upgrade most companies delay too long and what it costs them. Every Monday post ends with an open question that invites a response from my target audience. I draft with Claude and edit to remove anything that sounds generic, adding one specific observation from the Austin market that week. Tone: direct, practitioner-level, no fluff.</div></div>
+  <div class="li-card"><div class="li-title"><span class="wk">Thursday</span> Story post — narrative-driven, 100–200 words</div><div class="li-body">These posts tell a story: an anonymized candidate who transformed a company's finance function, a placement where timing was the entire difference, a virtual coffee conversation that changed how I think about a market dynamic. Or a real observation from calls that week — anonymized and positioned as insight. Story posts generate more engagement than authority posts because people share stories. They also signal that I am active in this market every week, not just broadcasting theory. 2–3 hashtags. I tag GVentures on every post so the firm's brand grows alongside mine.</div></div>
+
+  <hr class="divider">
+  <p style="font-size:14px;font-weight:700;margin-bottom:12px;">Track 2: Daily interaction system — 15 minutes every morning</p>
+
+  <div class="card"><div class="day-body" style="padding:0;">
+    <div class="ls">
+      <div class="lsn">1</div>
+      <div class="lsc">
+        <div class="lst">Follow all campaign contacts on LinkedIn the same day the campaign launches in LOXO</div>
+        <div class="lsd">Every Monday when I launch a new campaign in LOXO, I immediately open Sales Navigator and follow all 80–120 contacts in that campaign. This takes about 15 minutes. They receive a LinkedIn follow notification the same day — before my Email 1 arrives in their inbox the next morning. Even subconscious name recognition at that stage improves open rates: I am not a stranger, I am someone they have already seen. Over 12 campaigns this means I have followed approximately 1,000–1,400 target decision-makers on LinkedIn, building a significant and genuine Austin PE presence on the platform organically over 90 days.</div>
+      </div>
+    </div>
+    <div class="ls">
+      <div class="lsn">2</div>
+      <div class="lsc">
+        <div class="lst">Every morning: 10 minutes in the Sales Navigator newsfeed filtered to my target account list</div>
+        <div class="lsd">I maintain a saved account list in Sales Navigator of every company across all my active campaigns. Each morning I open the newsfeed filtered to that list. I am specifically looking for posts from the decision-makers I am emailing and calling. I like 5–8 posts and leave 2–3 substantive comments. A substantive comment means I add a real data point, challenge an assumption respectfully, or ask a follow-up question that shows I actually read what they wrote. Never "great post" — those are invisible. The goal is to appear in their notifications in a positive, professional context between email touches. By week 6 of my plan, many of my targets will have seen me comment on their content 3 or 4 times before we have ever spoken on the phone.</div>
+      </div>
+    </div>
+    <div class="ls">
+      <div class="lsn">3</div>
+      <div class="lsc">
+        <div class="lst">DM every target who engages with my posts — within 24 hours</div>
+        <div class="lsd">When someone in my target account list likes or comments on one of my posts, I send them a LinkedIn DM the same day or the next morning: "Glad that landed — I'd love to hear your take on this over a quick virtual coffee. 30 minutes, no pitch, just a conversation." This is my single highest-converting touchpoint in the entire system. The person has self-selected as interested by engaging with my content — the DM is a natural, non-pushy extension of that signal. I log every DM sent in LOXO as a touchpoint. It counts toward the 5–7 meetings-to-a-yes clock the same as an email reply or a phone call. Over 90 days I expect 15–25 virtual coffees to originate from this touchpoint alone, based on the volume of interactions I am generating daily.</div>
+      </div>
+    </div>
+    <div class="ls">
+      <div class="lsn">4</div>
+      <div class="lsc">
+        <div class="lst">Monitor Sales Navigator job change alerts — every Monday and Friday morning</div>
+        <div class="lsd">I set job change alerts in Sales Navigator for all contacts with CFO, Controller, VP Finance, Director of Finance, and Director of Accounting titles in the Austin metro area. When an alert fires — someone left a role or moved to a new company — I act within 48 hours. If someone left their role, I call the CEO, COO, or CHRO at their former company directly — this is a live need before the req is posted. If someone just started a new CFO or Controller role at a PE-backed company, I reach out to congratulate them and begin building that relationship — new finance leaders almost always make a hire within their first 90 days. This is one of my most time-efficient signal sources because Sales Navigator does all the monitoring automatically.</div>
+      </div>
+    </div>
+    <div class="ls">
+      <div class="lsn">5</div>
+      <div class="lsc">
+        <div class="lst">Share GVentures content with a personal take</div>
+        <div class="lsd">When GVentures publishes a podcast episode, article, or media piece, I share it with 2–3 sentences of my own perspective on why it matters to PE operators and finance leaders. I tag the GVentures page. This does two things: it reinforces that I represent a firm with a real content engine and a genuine point of view — not a solo recruiter who appeared overnight — and it extends the reach of GVentures content into my personal network of 1,000+ Austin PE decision-makers by day 90. In a market where most boutique search firms have no content presence at all, this is a real and visible differentiator.</div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="hl green" style="margin-top:1rem;">By day 45 I have published 18 posts, followed approximately 500 target decision-makers, and interacted with my target list roughly 600 times through likes, comments, and DMs. Many of the people receiving my Email 4 or 5 will recognize my name before they open it. That recognition eliminates the single biggest reason cold emails get deleted: "I don't know who this is."</div>
+</div>
+
+<!-- DECISION MAKERS -->
+<div class="section" id="deciders">
+  <p style="font-size:14px;color:#444;margin-bottom:1rem;line-height:1.75;">I don't pick one title and hope for the best. I map and contact every relevant decision-maker at every target company. At 4–5 titles per company across 20–25 companies per campaign, I reach 80–120 contacts per campaign naturally — no padding needed.</p>
+  <div class="card" style="padding:0.5rem 0;">
+    <table>
+      <thead><tr><th style="padding-left:14px;">Title</th><th>Why I target them</th><th>Priority</th><th>My email angle</th></tr></thead>
+      <tbody>
+        <tr><td style="padding-left:14px;"><span class="tdname">CEO</span></td><td>Ultimate hiring authority at most PE-backed companies regardless of size. Often drives the CFO/Controller decision directly, especially without a CHRO in place.</td><td><span class="pri pri1">Primary</span></td><td>Business outcomes — cleaner financials, audit-ready, growth-ready finance team.</td></tr>
+        <tr><td style="padding-left:14px;"><span class="tdname">CFO</span></td><td>Hires the Controller directly and is the #1 decision maker for a Controller search. Also a referral source for sister portfolio companies in the same PE sponsor's portfolio.</td><td><span class="pri pri1">Primary</span></td><td>Operational leverage — "free up your bandwidth with a Controller who runs independently."</td></tr>
+        <tr><td style="padding-left:14px;"><span class="tdname">CHRO / VP HR</span></td><td>Controls the vendor relationship and influences the retained vs. contingent decision. A CHRO champion inside the company accelerates the close more than almost anything else.</td><td><span class="pri pri1">Primary</span></td><td>Process quality — "one accountable retained partner, not a dozen contingent agencies."</td></tr>
+        <tr><td style="padding-left:14px;"><span class="tdname">COO</span></td><td>At companies without a strong CFO, the COO owns finance operations and has direct input on finance hires. Undercontacted by most search firms — my outreach stands out.</td><td><span class="pri pri2">Secondary</span></td><td>Operational framing — finance leadership as a business operations multiplier.</td></tr>
+        <tr><td style="padding-left:14px;"><span class="tdname">Operating Partner (PE firm)</span></td><td>Highest-leverage contact in the ecosystem. One OP opens 3–8 portfolio companies. They evaluate talent partners at the fund level — one retained search becomes a firm-wide relationship.</td><td><span class="pri pri1">Primary</span></td><td>Portfolio-wide — "we specialize in PE-backed finance search across the capital stack."</td></tr>
+        <tr><td style="padding-left:14px;"><span class="tdname">VP Finance / Controller (current)</span></td><td>If being promoted to CFO, they need a Controller backfill and know the role requirements better than anyone. They become an internal champion and a referral source.</td><td><span class="pri pri2">Secondary</span></td><td>Peer-to-peer — "you know what this role requires better than anyone. Worth a conversation?"</td></tr>
+        <tr><td style="padding-left:14px;"><span class="tdname">Board Member / Principal (PE)</span></td><td>Future Operating Partners who carry influence on talent decisions across multiple portfolio companies. I warm these through LinkedIn for 30+ days before any direct ask.</td><td><span class="pri pri3">Long-game</span></td><td>Relationship first — engage on LinkedIn content before any direct outreach.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card" style="margin-top:1rem;"><div class="card-title">How I personalize per title using Claude</div><div class="card-body">The MPC email core stays the same across all titles — what changes is the opening 2–3 lines. I feed Claude the target's name, title, company, industry, PE sponsor, and the ZoomInfo signal that triggered the outreach. I run 10–15 contacts at a time as a batch and get tailored opening lines for all 5 primary title variants. Full campaign of 100 contacts personalized across 5 title variants in under 20 minutes.</div></div>
+</div>
+
+<!-- MPC CAMPAIGN -->
+<div class="section" id="mpc">
+  <p style="font-size:14px;color:#444;margin-bottom:1.25rem;line-height:1.75;">7-touch sequence over 21 days. One campaign launches every Monday — 80–120 contacts per campaign. Phone follow-up is formally baked in after touches 2 and 4. All CTAs lead to a 30-minute virtual coffee.</p>
+  <div style="background:#f8f7f4;border-radius:10px;padding:14px 16px;margin-bottom:1.5rem;">
+    <p style="font-size:13px;font-weight:700;margin-bottom:10px;">21-day cadence</p>
+    <div class="cr"><div class="dot" style="background:#3b82f6;"></div><div class="cl"><strong>Day 1 —</strong> Email 1: MPC intro. Full candidate profile, clear CTA.</div></div>
+    <div class="cr"><div class="dot" style="background:#3b82f6;"></div><div class="cl"><strong>Day 3 —</strong> Email 2: Austin market data — comp ranges, supply/demand. &rarr; <strong>Phone call same day to all non-openers.</strong></div></div>
+    <div class="cr"><div class="dot" style="background:#22c55e;"></div><div class="cl"><strong>Day 5 —</strong> Email 3: Social proof — three anonymized placement outcomes. Credibility builder.</div></div>
+    <div class="cr"><div class="dot" style="background:#22c55e;"></div><div class="cl"><strong>Day 8 —</strong> Email 4: Pattern interrupt — 3 sentences. &rarr; <strong>Phone call same day to all non-replies.</strong></div></div>
+    <div class="cr"><div class="dot" style="background:#f59e0b;"></div><div class="cl"><strong>Day 12 —</strong> Email 5: Objection reframe — why the best hires are proactive, not reactive.</div></div>
+    <div class="cr"><div class="dot" style="background:#f59e0b;"></div><div class="cl"><strong>Day 16 —</strong> Email 6: Urgency — candidate availability is narrowing.</div></div>
+    <div class="cr"><div class="dot" style="background:#ef4444;"></div><div class="cl"><strong>Day 21 —</strong> Email 7: Graceful close + 45-day boomerang. &rarr; <strong>Final call to anyone who opened 3+ emails but never replied.</strong></div></div>
+  </div>
+
+  <div class="ec">
+    <div class="ehdr"><div><div class="etitle">Email 1 — Full draft (CEO version)</div><div class="emeta">Day 1 &middot; Subject: CFO/Controller worth a 30-minute conversation — Austin market</div></div><span class="enum" style="background:#dbeafe;color:#1e40af;">01 of 07</span></div>
+    <div class="ebody">
+      <p>[First name],</p>
+      <p>I'll get straight to it — I'm reaching out because I have a finance leader I think is worth 30 minutes of your time.</p>
+      <p>I'm [Your Name], a partner at GVentures. We're a retained executive search firm that places CFOs, Controllers, and finance operators inside PE-backed businesses. Austin is a core market for us, and I make it a habit of introducing the best available talent to CEOs and operators most likely to have a need — whether that's active today or 90 days from now.</p>
+      <p>Right now I'm representing a candidate I'd describe as quietly exceptional:</p>
+      <p><span class="tag tb">CPA &middot; Big 4 trained</span><span class="tag tb">12 years in PE-backed environments</span><span class="tag tg">Controller &rarr; VP Finance track record</span><span class="tag tg">Managed audits, ERP migrations, two clean exits</span><span class="tag ta">Available and selective — Austin-area preferred</span></p>
+      <p>This isn't a candidate being circulated widely. I'm having a small number of targeted conversations with operators I respect.</p>
+      <p>If your bench is strong and timing is off, I'd still welcome the conversation — even a good "no" usually leads somewhere useful. I promise to keep it to 30 minutes.</p>
+      <p>Would a virtual coffee this week or next work?</p>
+      <p>— [Your Name]<br>GVentures | Executive Search for PE-Backed Businesses<br>[LinkedIn] | [Phone]</p>
+      <div class="cta">&#8599; 30-min virtual coffee</div>
+    </div>
+  </div>
+
+  <div class="hl" style="margin-bottom:1rem;">Title variants — opening 2–3 lines shift per title. CFO: "...a Controller candidate who could free up meaningful time on your plate." CHRO: "...retained search — one accountable partner, not a dozen contingent agencies." COO: "...the right Controller upgrade is as much an ops win as a finance win." Operating Partner: "...we work with PE sponsors across Texas — one conversation often opens multiple doors." I generate all 5 variants from one master draft using Claude — full campaign personalized in under 20 minutes.</div>
+
+  <div class="ec"><div class="ehdr"><div><div class="etitle">What Austin CFOs and Controllers are actually being paid right now</div><div class="emeta">Day 3 &middot; Email 2 &middot; Value add + phone call to non-openers same day</div></div><span class="enum" style="background:#dcfce7;color:#166534;">02</span></div><p style="font-size:13px;color:#444;margin:0;">Lead with 2–3 real comp data points for Austin mid-market CFO and Controller roles. Position as a market briefing worth reading regardless of whether they're hiring. Re-mention candidate in one line. Same-day phone call to non-openers: "Hi [name], sent you a note on what Austin CFOs are getting paid right now — wanted to make sure it didn't get buried."</p></div>
+  <div class="ec"><div class="ehdr"><div><div class="etitle">What the last three CFO hires I made had in common</div><div class="emeta">Day 5 &middot; Email 3 &middot; Social proof</div></div><span class="enum" style="background:#dcfce7;color:#166534;">03</span></div><p style="font-size:13px;color:#444;margin:0;">Three anonymized placement stories as bullets — outcomes for the company, not candidate descriptions. Audit cleaned up. New credit facility closed. EBITDA improvement from tighter financial reporting. Soft re-ask for the virtual coffee.</p></div>
+  <div class="ec"><div class="ehdr"><div><div class="etitle">Quick question — 2 seconds</div><div class="emeta">Day 8 &middot; Email 4 &middot; Pattern interrupt + phone call to all non-replies same day</div></div><span class="enum" style="background:#fef3c7;color:#92400e;">04</span></div><p style="font-size:13px;color:#444;margin:0;">"Is your finance leadership bench where you want it for the next 18 months? That's genuinely the only thing I'm curious about. If yes — great. If there's any doubt — 30 minutes." Same-day call to all non-replies — this short email primes them to pick up.</p></div>
+  <div class="ec"><div class="ehdr"><div><div class="etitle">Why most PE-backed companies wait too long to upgrade their Controller</div><div class="emeta">Day 12 &middot; Email 5 &middot; Objection reframe</div></div><span class="enum" style="background:#fef3c7;color:#92400e;">05</span></div><p style="font-size:13px;color:#444;margin:0;">Reframe the "no open req" objection. Three triggers that make this a proactive strategic hire: audit prep, new credit facility, growth into new markets. Candidate cameo. CTA.</p></div>
+  <div class="ec"><div class="ehdr"><div><div class="etitle">[First name] — she's starting to entertain other conversations</div><div class="emeta">Day 16 &middot; Email 6 &middot; Urgency</div></div><span class="enum" style="background:#fee2e2;color:#991b1b;">06</span></div><p style="font-size:13px;color:#444;margin:0;">Genuine scarcity — my MPC is in active conversations and will likely be off the market in 3–4 weeks. Short, warm, direct ask for 30 minutes this week.</p></div>
+  <div class="ec"><div class="ehdr"><div><div class="etitle">Closing the loop — and leaving the door open</div><div class="emeta">Day 21 &middot; Email 7 &middot; Graceful close + boomerang + final call to warm non-replies</div></div><span class="enum" style="background:#f1f0ea;color:#666;">07</span></div><p style="font-size:13px;color:#444;margin:0;">No guilt, no pressure. "I'll check back in Q[X]." 45-day LOXO boomerang. Final call to anyone who opened 3+ emails but never replied. Relationship preserved regardless of outcome.</p></div>
+</div>
+
+<!-- TECH STACK -->
+<div class="section" id="tools">
+  <p style="font-size:14px;color:#444;margin-bottom:1.25rem;line-height:1.75;">Four tools, clearly defined roles, no overlap. My BD motion is entirely self-contained — I do not depend on delivery resources to generate revenue activity. The sourcer and delivery recruiter operate on the candidate side only.</p>
+  <div class="card"><div class="card-title">ZoomInfo — my intelligence layer</div><div class="card-body"><strong>What I use it for:</strong> Building target company lists using 10 saved signal searches. Pulling verified emails and direct dials for every decision-maker title at each target. Mapping org charts to identify missing finance titles. Surfacing intent data to prioritize my call order. Technographic data for ERP migration signals. News alerts for PE closes, credit facilities, and leadership departures. Company headcount trend data for growth signals.<br><br><strong>My workflow:</strong> Friday afternoon I run all 10 saved searches, export new hits, cross-reference against LOXO, and build next Monday's campaign list. Any company name from a virtual coffee gets pulled immediately. Direct dials are loaded into LOXO's call queue every Thursday — my phone block is preloaded before I need it.</div></div>
+  <div class="card"><div class="card-title">LinkedIn Sales Navigator — my relationship layer</div><div class="card-body"><strong>What I use it for:</strong> My 15-minute daily morning interaction habit. Following all campaign contacts on launch day. Job change alerts for Austin-area finance titles. Warm path mapping via shared connections before outreach. MPC candidate sourcing when I need to refresh my candidate. InMail for contacts without a verified ZoomInfo email.<br><br><strong>My workflow:</strong> Every morning 7:30–8am for the interaction block. Monday afternoons to follow new campaign contacts. Pre-call profile review before every virtual coffee. The delivery recruiter works out of LinkedIn Recruiter on the candidate side — entirely separate tool, entirely separate workflow, no overlap.</div></div>
+  <div class="card"><div class="card-title">LOXO — my execution layer</div><div class="card-body"><strong>What I use it for:</strong> Running 7-touch email sequences automatically once loaded. Tracking opens, clicks, and replies by contact and campaign — surfacing warm leads who've opened multiple emails. Generating my daily call priority list. Managing my client pipeline by stage: awareness to active conversation to proposal to retained. Storing every meeting note, call log, LinkedIn DM, and boomerang task. Generating my weekly metrics report.<br><br><strong>Delivery team's use:</strong> The sourcer and delivery recruiter use LOXO entirely on the candidate side — candidate stages, sourcing notes, interview feedback, offer management. Their workflow runs parallel to mine and does not touch my client pipeline.</div></div>
+  <div class="card"><div class="card-title">Claude — my leverage layer</div><div class="card-body"><strong>What I use it for:</strong> Personalizing campaigns at scale. I feed Claude a batch of contacts with company, title, industry, PE sponsor, and triggering signal — I get tailored email openers for all 5 decision-maker title variants in under 20 minutes for a full campaign of 100 contacts. LinkedIn post drafts I edit for my own voice. Pre-meeting call briefs from ZoomInfo data. MPC profile rewrites for different industry verticals. Thinking through a stalled deal or a difficult objection.<br><br><strong>The leverage math:</strong> Without Claude, personalizing 100 campaign contacts across 5 title variants takes the better part of a workday. With Claude, it takes 20 minutes. That is the difference between running one polished campaign per week and burning out trying to run two mediocre ones.</div></div>
+  <hr class="divider">
+  <p style="font-size:13px;font-weight:700;margin-bottom:12px;">Team ownership — no ambiguity</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="lsg"><div class="lsgh">I own (BD)</div><div class="lsgb">All ZoomInfo list builds. All Sales Navigator interaction and outreach. All LOXO campaign management and client pipeline. All Claude personalization. Every client conversation, virtual coffee, proposal, and retained engagement. LinkedIn publishing and daily interaction. Fully self-contained BD motion.</div></div>
+    <div class="lsg"><div class="lsgh">Delivery recruiter owns</div><div class="lsgb">Full candidate pipeline for live retained searches — sourcing, screening, interview scheduling, reference checks, offer management. Briefed on the CFO/Controller profile from day 1 and ready to execute the moment the first search closes.</div></div>
+    <div class="lsg"><div class="lsgh">Sourcer supports delivery</div><div class="lsgb">Feeds the delivery recruiter's candidate pipeline. Builds candidate lists, handles initial candidate outreach, supports screening. Reports to the delivery recruiter. No involvement in BD, client targeting, or campaign management.</div></div>
+    <div class="lsg"><div class="lsgh">Weekly reporting to founder</div><div class="lsgb">Every Friday: emails sent, open rate, reply rate, virtual coffees booked (weekly and cumulative), calls made, pipeline stage movement. I bring these numbers to every check-in. Transparency on the metrics is how I build trust fast in a small firm.</div></div>
+  </div>
+</div>
+
+</div>
+<script>
+function go(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + name + "'")) b.classList.add('active');
+  });
+}
+</script>
+</body>
+</html>
